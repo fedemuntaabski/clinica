@@ -1,0 +1,95 @@
+# ======================================
+# Python
+# ======================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Compilados
+*.so
+*.pyd
+*.dll
+
+# ======================================
+# Entornos virtuales
+# ======================================
+
+.venv/
+venv/
+env/
+ENV/
+
+# ======================================
+# Distribución
+# ======================================
+
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ======================================
+# Cachés
+# ======================================
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# ======================================
+# Logs
+# ======================================
+
+*.log
+
+# ======================================
+# Base de datos local
+# (descomentar cuando la agregues)
+# ======================================
+
+# *.db
+# *.sqlite
+# *.sqlite3
+
+# ======================================
+# Variables de entorno
+# ======================================
+
+.env
+.env.*
+
+# ======================================
+# VS Code
+# ======================================
+
+.vscode/
+
+# Si querés compartir launch.json o settings.json,
+# eliminá esta línea y usá las siguientes:
+# .vscode/*
+# !.vscode/settings.json
+# !.vscode/launch.json
+# !.vscode/extensions.json
+
+# ======================================
+# JetBrains
+# ======================================
+
+.idea/
+
+# ======================================
+# Sistema operativo
+# ======================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ======================================
+# Flet
+# ======================================
+
+.flutter-plugins
+.flutter-plugins-dependencies
