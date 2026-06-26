@@ -1,119 +1,204 @@
 import flet as ft
 
-
-_DARK_MODE = False
-
-
-def set_dark_mode(enabled):
-    global _DARK_MODE
-    _DARK_MODE = bool(enabled)
+from vistas import theme
 
 
-def is_dark_mode():
-    return _DARK_MODE
+# =========================
+# CARD BASE
+# =========================
 
-
-def palette():
-    if _DARK_MODE:
-        return {
-            "page_bg": "#0B1220",
-            "surface": "#111827",
-            "surface_alt": "#0F172A",
-            "surface_soft": "#1F2937",
-            "text": "#E5E7EB",
-            "muted": "#94A3B8",
-            "subtle": "#CBD5E1",
-            "border": "#334155",
-        }
-    return {
-        "page_bg": "#F4F7FB",
-        "surface": "#FFFFFF",
-        "surface_alt": "#F8FAFC",
-        "surface_soft": "#E8EEF8",
-        "text": "#0F172A",
-        "muted": "#64748B",
-        "subtle": "#334155",
-        "border": "#E3EAF2",
-    }
-
-
-def card(content, width=None, expand=False, padding=18, bgcolor="#FFFFFF", border_color="#E3EAF2", on_click=None):
+def card(
+    content,
+    width=None,
+    expand=False,
+    padding=theme.SPACING_MD,
+    bgcolor=None,
+    border_color=None,
+    on_click=None,
+):
     return ft.Container(
         width=width,
         expand=expand,
         padding=padding,
-        bgcolor=bgcolor,
-        border_radius=18,
+        bgcolor=bgcolor or theme.CARD,
+        border_radius=theme.RADIUS_LG,
         border=ft.border.Border(
-            left=ft.border.BorderSide(1, border_color),
-            top=ft.border.BorderSide(1, border_color),
-            right=ft.border.BorderSide(1, border_color),
-            bottom=ft.border.BorderSide(1, border_color),
+            left=ft.border.BorderSide(1, border_color or theme.BORDER),
+            top=ft.border.BorderSide(1, border_color or theme.BORDER),
+            right=ft.border.BorderSide(1, border_color or theme.BORDER),
+            bottom=ft.border.BorderSide(1, border_color or theme.BORDER),
         ),
         on_click=on_click,
         content=content,
     )
 
 
-def pill(text, bg="#E8EEF8", color="#1E293B"):
+# =========================
+# PILL / TAG
+# =========================
+
+def pill(
+    text,
+    bg=None,
+    color=None,
+):
     return ft.Container(
-        padding=ft.Padding(left=10, top=5, right=10, bottom=5),
-        border_radius=999,
-        bgcolor=bg,
-        content=ft.Text(text, size=11, weight=ft.FontWeight.W_600, color=color),
+        padding=ft.Padding(
+            left=theme.SPACING_SM,
+            top=theme.SPACING_XS,
+            right=theme.SPACING_SM,
+            bottom=theme.SPACING_XS,
+        ),
+        border_radius=theme.RADIUS_PILL,
+        bgcolor=bg or theme.PRIMARY,
+        content=ft.Text(
+            text,
+            size=theme.FONT_SIZE_XS,
+            weight=ft.FontWeight.W_600,
+            color=color or theme.TEXT,
+        ),
     )
 
 
-def section_header(title, subtitle=None, trailing=None):
-    theme = palette()
+# =========================
+# SECTION HEADER
+# =========================
+
+def section_header(
+    title,
+    subtitle=None,
+    trailing=None,
+):
     left = ft.Column(
         [
-            ft.Text(title, size=24, weight=ft.FontWeight.BOLD, color=theme["text"]),
-            ft.Text(subtitle or "", size=12, color=theme["muted"]),
+            ft.Text(
+                title,
+                size=theme.FONT_SIZE_XL,
+                weight=ft.FontWeight.BOLD,
+                color=theme.TEXT,
+            ),
+            ft.Text(
+                subtitle or "",
+                size=theme.FONT_SIZE_SM,
+                color=theme.TEXT_SECONDARY,
+            ),
         ],
-        spacing=2,
+        spacing=theme.SPACING_XS,
         expand=True,
     )
+
     if trailing is None:
-        return ft.Container(content=left, margin=ft.Margin(bottom=8))
+        return ft.Container(
+            content=left,
+            margin=ft.Margin(bottom=theme.SPACING_SM),
+        )
+
     return ft.Container(
-        margin=ft.Margin(bottom=8),
-        content=ft.Row([left, trailing], alignment=ft.MainAxisAlignment.SPACE_BETWEEN, vertical_alignment=ft.CrossAxisAlignment.CENTER),
+        margin=ft.Margin(bottom=theme.SPACING_SM),
+        content=ft.Row(
+            [
+                left,
+                trailing,
+            ],
+            alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+            vertical_alignment=ft.CrossAxisAlignment.CENTER,
+        ),
     )
 
 
-def metric_card(title, value, subtitle, accent="#2563EB"):
+# =========================
+# METRIC CARD
+# =========================
+
+def metric_card(
+    title,
+    value,
+    subtitle,
+    accent=None,
+):
     return card(
         ft.Column(
             [
-                ft.Text(title, size=12, color="#64748B", weight=ft.FontWeight.W_600),
+                ft.Text(
+                    title,
+                    size=theme.FONT_SIZE_SM,
+                    color=theme.TEXT_SECONDARY,
+                    weight=ft.FontWeight.W_600,
+                ),
                 ft.Row(
                     [
-                        ft.Text(str(value), size=30, weight=ft.FontWeight.BOLD, color="#0F172A"),
-                        ft.Container(width=12, height=12, bgcolor=accent, border_radius=999),
+                        ft.Text(
+                            str(value),
+                            size=theme.FONT_SIZE_XXL,
+                            weight=ft.FontWeight.BOLD,
+                            color=theme.TEXT,
+                        ),
+                        ft.Container(
+                            width=12,
+                            height=12,
+                            bgcolor=accent or theme.PRIMARY,
+                            border_radius=theme.RADIUS_PILL,
+                        ),
                     ],
                     alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                 ),
-                ft.Text(subtitle, size=12, color="#64748B"),
+                ft.Text(
+                    subtitle,
+                    size=theme.FONT_SIZE_SM,
+                    color=theme.TEXT_SECONDARY,
+                ),
             ],
-            spacing=6,
+            spacing=theme.SPACING_XS,
         ),
         expand=True,
-        padding=18,
     )
 
 
-def timeline_item(date_text, title, subtitle, body, status=None):
+# =========================
+# TIMELINE ITEM
+# =========================
+
+def timeline_item(
+    date_text,
+    title,
+    subtitle,
+    body,
+    status=None,
+):
     chips = [pill(status)] if status else []
+
     return card(
         ft.Column(
             [
-                ft.Row([ft.Text(date_text, weight=ft.FontWeight.W_700, color="#0F172A"), *chips], alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
-                ft.Text(title, size=13, weight=ft.FontWeight.W_600, color="#1E293B"),
-                ft.Text(subtitle, size=11, color="#64748B"),
-                ft.Text(body, size=12, color="#334155"),
+                ft.Row(
+                    [
+                        ft.Text(
+                            date_text,
+                            weight=ft.FontWeight.W_700,
+                            color=theme.TEXT,
+                        ),
+                        *chips,
+                    ],
+                    alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                ),
+                ft.Text(
+                    title,
+                    size=theme.FONT_SIZE_MD,
+                    weight=ft.FontWeight.W_600,
+                    color=theme.TEXT,
+                ),
+                ft.Text(
+                    subtitle,
+                    size=theme.FONT_SIZE_SM,
+                    color=theme.TEXT_SECONDARY,
+                ),
+                ft.Text(
+                    body,
+                    size=theme.FONT_SIZE_SM,
+                    color=theme.TEXT,
+                ),
             ],
-            spacing=6,
+            spacing=theme.SPACING_XS,
         ),
-        padding=14,
+        padding=theme.SPACING_MD,
     )

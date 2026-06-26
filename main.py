@@ -22,12 +22,14 @@ VIEWS = [
 
 def main(page: ft.Page):
     page.title = "Cliniq Pro"
+
     page.window_width = 1480
     page.window_height = 940
+
     page.padding = 0
     page.spacing = 0
 
-    # Tema fijo oscuro
+    # Tema fijo oscuro basado en theme.py
     page.theme_mode = ft.ThemeMode.DARK
     page.bgcolor = theme.PAGE_BG
 
@@ -36,12 +38,18 @@ def main(page: ft.Page):
 
     content = ft.Container(
         expand=True,
-        bgcolor=theme.PAGE_BG,
+        bgcolor=theme.SURFACE,
     )
 
     def render_view():
         current_view = VIEWS[selected_view]
-        content.content = current_view(page, state, render_view)
+
+        content.content = current_view(
+            page,
+            state,
+            render_view,
+        )
+
         page.update()
 
     def on_nav_change(e):
@@ -52,20 +60,28 @@ def main(page: ft.Page):
     rail = ft.NavigationRail(
         selected_index=selected_view,
         label_type=ft.NavigationRailLabelType.ALL,
+
         min_width=96,
         min_extended_width=220,
+
         group_alignment=-0.95,
+
         bgcolor=theme.SURFACE,
+
         use_indicator=True,
         indicator_color=theme.PRIMARY,
+
         unselected_label_text_style=ft.TextStyle(
             color=theme.TEXT_SECONDARY,
         ),
+
         selected_label_text_style=ft.TextStyle(
             color=theme.TEXT,
-            weight=ft.FontWeight.BOLD,
+            weight=ft.FontWeight.W_600,
         ),
+
         on_change=on_nav_change,
+
         destinations=[
             ft.NavigationRailDestination(
                 icon=ft.Icons.DASHBOARD_OUTLINED,
@@ -106,7 +122,7 @@ def main(page: ft.Page):
                 rail,
                 ft.VerticalDivider(
                     width=1,
-                    color=theme.BORDER,
+                    color=theme.BORDER_SOFT,
                 ),
                 content,
             ],
