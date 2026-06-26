@@ -1,95 +1,67 @@
-# ======================================
-# Python
-# ======================================
-
+# ======================
+# Python base
+# ======================
 __pycache__/
-*.py[cod]
-*$py.class
-
-# Compilados
-*.so
+*.pyc
+*.pyo
 *.pyd
-*.dll
+*.pyc
+*.pkl
 
-# ======================================
-# Entornos virtuales
-# ======================================
-
-.venv/
+# Virtual env
 venv/
+.venv/
 env/
 ENV/
 
-# ======================================
-# Distribución
-# ======================================
-
-build/
-dist/
-*.egg-info/
-.eggs/
-
-# ======================================
-# Cachés
-# ======================================
-
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.cache/
-
-# ======================================
-# Logs
-# ======================================
-
-*.log
-
-# ======================================
-# Base de datos local
-# (descomentar cuando la agregues)
-# ======================================
-
-# *.db
-# *.sqlite
-# *.sqlite3
-
-# ======================================
-# Variables de entorno
-# ======================================
-
-.env
-.env.*
-
-# ======================================
-# VS Code
-# ======================================
-
+# IDEs
 .vscode/
-
-# Si querés compartir launch.json o settings.json,
-# eliminá esta línea y usá las siguientes:
-# .vscode/*
-# !.vscode/settings.json
-# !.vscode/launch.json
-# !.vscode/extensions.json
-
-# ======================================
-# JetBrains
-# ======================================
-
 .idea/
+*.swp
 
-# ======================================
-# Sistema operativo
-# ======================================
+# ======================
+# Logs
+# ======================
+*.log
+logs/
 
+# ======================
+# OS files
+# ======================
 .DS_Store
 Thumbs.db
-desktop.ini
 
-# ======================================
-# Flet
-# ======================================
+# ======================
+# Build / packaging
+# ======================
+build/
+dist/
+*.spec
 
-.flutter-plugins
-.flutter-plugins-dependencies
+# Kivy build artifacts
+.kivy/
+.kivymd/
+
+# ======================
+# Buildozer (Android)
+# ======================
+.buildozer/
+bin/
+
+# ======================
+# dotenv
+# ======================
+.env
+
+# ======================
+# Pandas / data dumps
+# ======================
+*.csv
+*.xlsx
+
+# ======================
+# SQLite (cuando lo agregues después)
+# ======================
+*.db
+*.sqlite
+*.sqlite3
