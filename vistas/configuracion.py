@@ -1,62 +1,45 @@
 import flet as ft
 
-from vistas.ui_common import card, pill, section_header
+from vistas import theme
+from vistas.ui_common import card, section_header
 
 
 def configuracion_view(page: ft.Page, state, refresh):
-    def toggle_dark_mode(e):
-        state["dark_mode"] = e.control.value
-        refresh()
-
     return ft.Container(
         expand=True,
-        padding=24,
+        padding=theme.SPACING_LG,
         content=ft.Column(
             [
-                section_header("Configuración", "Base futura para preferencias, automatización y persistencia."),
-                ft.Row(
-                    [
-                        card(
-                            ft.Column(
-                                [
-                                    ft.Text("Apariencia", size=18, weight=ft.FontWeight.BOLD, color="#0F172A"),
-                                    ft.Switch(label="Modo oscuro profesional", value=state.get("dark_mode", False), on_change=toggle_dark_mode),
-                                    ft.Switch(label="Compactar navegación", value=False),
-                                    ft.Switch(label="Resaltar turnos críticos", value=True),
-                                ],
-                                spacing=10,
-                            ),
-                            expand=True,
-                        ),
-                        card(
-                            ft.Column(
-                                [
-                                    ft.Text("Base del consultorio", size=18, weight=ft.FontWeight.BOLD, color="#0F172A"),
-                                    ft.TextField(label="Nombre del sistema", value="Cliniq Pro"),
-                                    ft.TextField(label="Profesional principal", value="Dra. Lucía Gómez"),
-                                    ft.TextField(label="Horario operativo", value="08:00 - 20:00"),
-                                    pill("sin persistencia aún", bg="#FFF3DB"),
-                                ],
-                                spacing=10,
-                            ),
-                            expand=True,
-                        ),
-                    ],
-                    spacing=12,
-                    expand=True,
+                section_header(
+                    "Configuración",
+                    "Ajustes visuales del sistema.",
                 ),
+
+                # =========================
+                # APARIENCIA
+                # =========================
                 card(
                     ft.Column(
                         [
-                            ft.Text("Próxima capa técnica", size=18, weight=ft.FontWeight.BOLD, color="#0F172A"),
-                            ft.Text("Esta primera fase queda lista para sumar base de datos, login y sincronización sin reescribir la navegación.", size=12, color="#334155"),
+                            ft.Text(
+                                "Apariencia",
+                                size=theme.FONT_SIZE_LG,
+                                weight=ft.FontWeight.BOLD,
+                                color=theme.TEXT,
+                            ),
+
+                            ft.Switch(
+                                label="Modo oscuro (fijo en sistema)",
+                                value=True,
+                                disabled=True,
+                            ),
                         ],
-                        spacing=8,
+                        spacing=theme.SPACING_SM,
                     ),
                     expand=True,
                 ),
             ],
-            spacing=16,
+            spacing=theme.SPACING_LG,
             expand=True,
         ),
     )
