@@ -1,5 +1,6 @@
 import flet as ft
 
+from vistas import theme
 from vistas.agenda import agenda_view
 from vistas.configuracion import configuracion_view
 from vistas.dashboard import dashboard_view
@@ -28,14 +29,14 @@ def main(page: ft.Page):
 
     # Tema fijo oscuro
     page.theme_mode = ft.ThemeMode.DARK
-    page.bgcolor = "#0F172A"
+    page.bgcolor = theme.PAGE_BG
 
     state = create_state()
     selected_view = 0
 
     content = ft.Container(
         expand=True,
-        bgcolor="#0F172A",
+        bgcolor=theme.PAGE_BG,
     )
 
     def render_view():
@@ -54,14 +55,14 @@ def main(page: ft.Page):
         min_width=96,
         min_extended_width=220,
         group_alignment=-0.95,
-        bgcolor="#111827",
+        bgcolor=theme.SURFACE,
         use_indicator=True,
-        indicator_color="#2563EB",
+        indicator_color=theme.PRIMARY,
         unselected_label_text_style=ft.TextStyle(
-            color="#94A3B8"
+            color=theme.TEXT_SECONDARY,
         ),
         selected_label_text_style=ft.TextStyle(
-            color="#F8FAFC",
+            color=theme.TEXT,
             weight=ft.FontWeight.BOLD,
         ),
         on_change=on_nav_change,
@@ -105,7 +106,7 @@ def main(page: ft.Page):
                 rail,
                 ft.VerticalDivider(
                     width=1,
-                    color="#334155",
+                    color=theme.BORDER,
                 ),
                 content,
             ],
